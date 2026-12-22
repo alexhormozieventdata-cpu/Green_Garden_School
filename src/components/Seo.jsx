@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { PATNA_SEARCH_KEYWORDS } from '../data/seoKeywords';
 import { SCHOOL_INFO } from '../data/schoolData';
@@ -38,80 +38,54 @@ const SEO_DATA = {
   '/contact-green-garden-global-school': ['Contact Green Garden Global School, Patna', 'Contact Green Garden Global School for admission, location and WhatsApp enquiry in Jakariyapur, Patna.'],
 };
 
-function setMeta(name, content) {
-  let element = document.head.querySelector(`meta[name="${name}"]`);
-  if (!element) {
-    element = document.createElement('meta');
-    element.setAttribute('name', name);
-    document.head.appendChild(element);
-  }
-  element.setAttribute('content', content);
-}
-
-function setProperty(property, content) {
-  let element = document.head.querySelector(`meta[property="${property}"]`);
-  if (!element) {
-    element = document.createElement('meta');
-    element.setAttribute('property', property);
-    document.head.appendChild(element);
-  }
-  element.setAttribute('content', content);
-}
-
 export default function Seo() {
   const { pathname } = useLocation();
+  const [pageTitle, description] =
+    SEO_DATA[pathname] ||
+    ['Green Garden Global School, Patna', 'CBSE school and preschool admission at Hanuman Chowk, Jakariyapur, Patna, Bihar.'];
 
-  useEffect(() => {
-    const [pageTitle, description] =
-      SEO_DATA[pathname] ||
-      ['Green Garden Global School, Patna', 'CBSE school and preschool admission at Hanuman Chowk, Jakariyapur, Patna, Bihar.'];
+  const title = `${pageTitle} | ${BASE_TITLE}`;
+  const canonical = `${window.location.origin}${pathname === '/' ? '/' : pathname}`;
+  const image = `${window.location.origin}/images/hero-campus.jpg`;
 
-    const title = `${pageTitle} | ${BASE_TITLE}`;
-    const canonical = `${window.location.origin}${pathname === '/' ? '/' : pathname}`;
+  const schoolSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'School',
+    name: SCHOOL_INFO.shortName,
+    url: window.location.origin,
+    telephone: `+91-${SCHOOL_INFO.phonePrimary}`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Hanuman Chowk, Near Patliputra Marble, Jakariyapur',
+      addressLocality: 'Patna',
+      addressRegion: 'Bihar',
+      postalCode: '800007',
+      addressCountry: 'IN',
+    },
+    areaServed: ['Patna', 'Jakariyapur', 'Samptatchak', 'Agamkuan', 'Pahari', 'Rohani Nagar', 'Ashok Chak', 'Nandlal Chhapra'],
+  };
 
-    document.title = title;
-    setMeta('description', description);
-    setMeta('keywords', PATNA_SEARCH_KEYWORDS.join(', '));
-    setMeta('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
-    setProperty('og:title', title);
-    setProperty('og:description', description);
-    setProperty('og:url', canonical);
-    setProperty('og:image', `${window.location.origin}/images/hero-campus.jpg`);
-    setMeta('twitter:title', title);
-    setMeta('twitter:description', description);
-
-    let canonicalLink = document.head.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', canonical);
-
-    let schema = document.head.querySelector('script[type="application/ld+json"][data-site-schema]');
-    if (!schema) {
-      schema = document.createElement('script');
-      schema.setAttribute('type', 'application/ld+json');
-      schema.setAttribute('data-site-schema', 'true');
-      document.head.appendChild(schema);
-    }
-    schema.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'School',
-      name: SCHOOL_INFO.shortName,
-      url: window.location.origin,
-      telephone: `+91-${SCHOOL_INFO.phonePrimary}`,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Hanuman Chowk, Near Patliputra Marble, Jakariyapur',
-        addressLocality: 'Patna',
-        addressRegion: 'Bihar',
-        postalCode: '800007',
-        addressCountry: 'IN',
-      },
-      areaServed: ['Patna', 'Jakariyapur', 'Samptatchak', 'Agamkuan', 'Pahari', 'Rohani Nagar', 'Ashok Chak', 'Nandlal Chhapra'],
-    });
-  }, [pathname]);
-
-  return null;
+  return (
+    <Helmet>
+      <html lang="en-IN" />
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      <meta name="keywords" content={PATNA_SEARCH_KEYWORDS.join(', ')} />
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <meta name="geo.region" content="IN-BR" />
+      <meta name="geo.placename" content="Jakariyapur, Patna, Bihar" />
+      <link rel="canonical" href={canonical} />
+      <meta property="og:type" content="website" />
+      <meta property="og:locale" content="en_IN" />
+      <meta property="og:site_name" content={BASE_TITLE} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={image} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <script type="application/ld+json">{JSON.stringify(schoolSchema)}</script>
+    </Helmet>
+  );
 }
