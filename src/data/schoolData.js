@@ -91,7 +91,7 @@ export const HERO_SLIDES = [
     subtitle: 'Quality Learning from Play Group to Class X.',
     description:
       'Discover an engaging educational journey at Green Garden Global School.',
-    image: '/images/hero-campus.jpg',
+    image: '/images/hero-campus.webp',
     primaryCta: { label: 'Explore Our School', to: '/about-green-garden-global-school' },
     secondaryCta: { label: 'Admission Enquiry', action: 'enquiry' },
   },
@@ -101,7 +101,7 @@ export const HERO_SLIDES = [
     subtitle: 'Welcome to Kids Garden School – Play & Learn.',
     description:
       'Joyful, activity-driven early childhood education designed to build confidence and curiosity.',
-    image: '/images/kids-garden.jpg',
+    image: '/images/kids-garden.webp',
     primaryCta: { label: 'Explore Kids Garden', to: '/play-school-jakariyapur-patna' },
     secondaryCta: { label: 'Contact Us', to: '/contact-green-garden-global-school' },
   },
@@ -111,7 +111,7 @@ export const HERO_SLIDES = [
     subtitle: 'A learning journey designed to support every stage of childhood.',
     description:
       'Following the structured CBSE curriculum from foundational years through Class X.',
-    image: '/images/academics-classroom.jpg',
+    image: '/images/academics-classroom.webp',
     primaryCta: { label: 'Explore Academics', to: '/cbse-curriculum-patna' },
     secondaryCta: { label: 'Know More', to: '/about-green-garden-global-school' },
   },
@@ -121,7 +121,7 @@ export const HERO_SLIDES = [
     subtitle: 'Explore school activities, events, creativity, and student participation.',
     description:
       'Sports, cultural programs, and expressive arts at Garden Dance Academy help every student shine.',
-    image: '/images/dance-academy.jpg',
+    image: '/images/dance-academy.webp',
     primaryCta: { label: 'Explore Activities', to: '/school-activities-patna' },
     secondaryCta: { label: 'View Gallery', to: '/school-gallery-jakariyapur' },
   },
@@ -131,7 +131,7 @@ export const HERO_SLIDES = [
     subtitle: 'Connect with Green Garden Global School.',
     description:
       'Visit our Jakariyapur campus in Patna or send an admission enquiry directly to our team.',
-    image: '/images/hero-campus.jpg',
+    image: '/images/hero-campus.webp',
     primaryCta: { label: 'Enquire for Admission', action: 'enquiry' },
     secondaryCta: { label: 'Visit Our School', to: '/contact-green-garden-global-school' },
   },
@@ -184,7 +184,7 @@ export const CLASSES_DATA = [
     ageRange: 'Age 2+ Years',
     stage: 'Early Years · Kids Garden School',
     tagline: 'Gentle first steps into joyful social play, sensory discovery, and early communication.',
-    image: '/images/kids-garden.jpg',
+    image: '/images/kids-garden.webp',
     highlights: [
       'Warm, safe classroom routine that eases the transition from home to school',
       'Sensory play, rhymes, storytelling, and motor-skill building activities',
@@ -201,7 +201,7 @@ export const CLASSES_DATA = [
     ageRange: 'Age 3+ Years',
     stage: 'Early Years · Kids Garden School',
     tagline: 'Building early phonics awareness, number familiarity, and creative confidence.',
-    image: '/images/kids-garden.jpg',
+    image: '/images/kids-garden.webp',
     highlights: [
       'Activity-based pre-writing, pre-reading, and foundational numeracy games',
       'Art, craft, music, and group storytelling to spark imagination',
@@ -218,7 +218,7 @@ export const CLASSES_DATA = [
     ageRange: 'Age 4+ Years',
     stage: 'Foundational Stage · CBSE',
     tagline: 'Connecting sounds, letters, and numbers with joyful classroom discovery.',
-    image: '/images/kids-garden.jpg',
+    image: '/images/kids-garden.webp',
     highlights: [
       'Phonics-led English reading readiness and Hindi letter recognition',
       'Practical counting, shapes, patterns, and environmental awareness',
@@ -235,7 +235,7 @@ export const CLASSES_DATA = [
     ageRange: 'Age 5+ Years',
     stage: 'Foundational Stage · CBSE',
     tagline: 'Developing confident early readers, thinkers, and primary-ready learners.',
-    image: '/images/academics-classroom.jpg',
+    image: '/images/academics-classroom.webp',
     highlights: [
       'Sentence reading, neat handwriting practice, and confident speaking',
       'Early addition, subtraction, time, and observation-based science themes',
@@ -252,7 +252,7 @@ export const CLASSES_DATA = [
     ageRange: 'Classes I to V',
     stage: 'CBSE Primary Wing',
     tagline: 'Strong academic fundamentals across languages, mathematics, science, and values.',
-    image: '/images/academics-classroom.jpg',
+    image: '/images/academics-classroom.webp',
     highlights: [
       'Concept-driven CBSE learning in English, Hindi, Mathematics, and EVS/Science',
       'Smart classroom visual support, reading habits, and project work',
@@ -269,7 +269,7 @@ export const CLASSES_DATA = [
     ageRange: 'Classes VI to VIII',
     stage: 'CBSE Middle Wing',
     tagline: 'Deepening subject clarity, scientific reasoning, and independent study skills.',
-    image: '/images/academics-classroom.jpg',
+    image: '/images/academics-classroom.webp',
     highlights: [
       'Structured CBSE syllabus in Mathematics, Science, Social Science, Languages, and Computer',
       'Regular assessments, concept revision, and doubt-clearing support',
@@ -286,7 +286,7 @@ export const CLASSES_DATA = [
     ageRange: 'Classes IX to X',
     stage: 'CBSE Secondary Wing',
     tagline: 'Focused board-level preparation, disciplined study routines, and academic guidance.',
-    image: '/images/hero-campus.jpg',
+    image: '/images/hero-campus.webp',
     highlights: [
       'Comprehensive CBSE Class IX & X academic planning and practice assessments',
       'Individual mentoring, exam readiness workshops, and structured revision',
@@ -343,7 +343,7 @@ export const FACILITIES_DATA = [
     shortDesc: 'Visual and interactive classroom tools that make complex concepts easier to grasp.',
     details:
       'Bright, spacious classrooms equipped with audio-visual teaching aids that reinforce textbook learning with clear visuals, diagrams, and interactive explanations.',
-    image: '/images/academics-classroom.jpg',
+    image: '/images/academics-classroom.webp',
     highlights: ['Interactive digital visuals', 'Well-ventilated seating', 'Concept-focused teaching'],
   },
   {
@@ -352,7 +352,7 @@ export const FACILITIES_DATA = [
     shortDesc: 'Attentive supervision, secure entry gates, and a caring student environment.',
     details:
       'A gated campus at Hanuman Chowk with attentive staff presence during arrival, school hours, and dispersal so parents have peace of mind.',
-    image: '/images/hero-campus.jpg',
+    image: '/images/hero-campus.webp',
     highlights: ['Supervised entry & dispersal', 'Teacher-monitored corridors', 'Clean & hygienic campus'],
   },
   {
@@ -361,7 +361,7 @@ export const FACILITIES_DATA = [
     shortDesc: 'Convenient school van and bus connectivity across nearby Patna localities.',
     details:
       'Organized school transport routes serving Jakariyapur, Pahari, Rohani Nagar, Ashok Chak, Nandlal Chhapra, and neighbouring areas with reliable pickup and drop.',
-    image: '/images/hero-campus.jpg',
+    image: '/images/hero-campus.webp',
     highlights: ['Nearby Patna route coverage', 'Punctual morning & afternoon trips', 'Supervised student boarding'],
   },
   {
@@ -370,7 +370,7 @@ export const FACILITIES_DATA = [
     shortDesc: 'Age-appropriate storybooks, reference material, and quiet reading corners.',
     details:
       'A curated collection of picture books, CBSE reference guides, encyclopedias, and moral stories designed to nurture lifelong reading habits.',
-    image: '/images/academics-classroom.jpg',
+    image: '/images/academics-classroom.webp',
     highlights: ['Storybooks for early readers', 'Subject reference texts', 'Guided reading periods'],
   },
 ];
@@ -380,28 +380,28 @@ export const ACTIVITIES_DATA = [
     id: 'sports',
     title: 'Sports Activities',
     path: '/school-sports-activities-patna',
-    image: '/images/hero-campus.jpg',
+    image: '/images/hero-campus.webp',
     summary: 'Physical fitness, team games, outdoor drills, and sportsmanship for all grades.',
   },
   {
     id: 'cultural',
     title: 'Cultural Activities',
     path: '/school-cultural-activities-patna',
-    image: '/images/dance-academy.jpg',
+    image: '/images/dance-academy.webp',
     summary: 'Festivals, stage performances, music, elocution, and creative celebration days.',
   },
   {
     id: 'dance',
     title: 'Garden Dance Academy',
     path: '/garden-dance-academy-patna',
-    image: '/images/dance-academy.jpg',
+    image: '/images/dance-academy.webp',
     summary: 'Dedicated classical, folk, contemporary, and rhythm training for young performers.',
   },
   {
     id: 'classroom',
     title: 'Classroom Activities',
     path: '/school-activities-patna',
-    image: '/images/kids-garden.jpg',
+    image: '/images/kids-garden.webp',
     summary: 'Art & craft, science models, storytelling circles, and hands-on learning projects.',
   },
 ];
@@ -422,84 +422,84 @@ export const GALLERY_ITEMS = [
     title: 'School Morning Assembly & Arrival',
     category: 'School Events',
     caption: 'Students arriving happily at our Jakariyapur campus with teachers welcoming them.',
-    image: '/images/hero-campus.jpg',
+    image: '/images/hero-campus.webp',
   },
   {
     id: 2,
     title: 'Kids Garden Play & Learn Session',
     category: 'Kids Garden',
     caption: 'Early learners engaging in colorful tactile and block-building activities.',
-    image: '/images/kids-garden.jpg',
+    image: '/images/kids-garden.webp',
   },
   {
     id: 3,
     title: 'Interactive Smart Classroom',
     category: 'Classroom Moments',
     caption: 'Primary and middle wing students participating actively during lessons.',
-    image: '/images/academics-classroom.jpg',
+    image: '/images/academics-classroom.webp',
   },
   {
     id: 4,
     title: 'Garden Dance Academy Practice',
     category: 'Cultural Programs',
     caption: 'Students learning rhythm, posture, and expressive group choreography.',
-    image: '/images/dance-academy.jpg',
+    image: '/images/dance-academy.webp',
   },
   {
     id: 5,
     title: 'Annual Cultural Showcase',
     category: 'Celebrations',
     caption: 'Celebrating student talent through music, dance, and stage confidence.',
-    image: '/images/dance-academy.jpg',
+    image: '/images/dance-academy.webp',
   },
   {
     id: 6,
     title: 'Hands-on Activity Hour',
     category: 'Activities',
     caption: 'Creative group projects encouraging curiosity and teamwork.',
-    image: '/images/kids-garden.jpg',
+    image: '/images/kids-garden.webp',
   },
   {
     id: 7,
     title: 'Guided Reading & Concept Learning',
     category: 'Classroom Moments',
     caption: 'Teachers supporting each student with clear step-by-step explanations.',
-    image: '/images/academics-classroom.jpg',
+    image: '/images/academics-classroom.webp',
   },
   {
     id: 8,
     title: 'Campus Outdoor Time',
     category: 'Activities',
     caption: 'Structured outdoor movement and physical coordination exercises.',
-    image: '/images/hero-campus.jpg',
+    image: '/images/hero-campus.webp',
   },
   {
     id: 9,
     title: 'Preschool Storytelling Circle',
     category: 'Kids Garden',
     caption: 'Listening, imagining, and speaking together in a cheerful preschool room.',
-    image: '/images/kids-garden.jpg',
+    image: '/images/kids-garden.webp',
   },
   {
     id: 10,
     title: 'Festival & Theme Celebrations',
     category: 'Celebrations',
     caption: 'Teaching cultural appreciation and joyful togetherness across all classes.',
-    image: '/images/dance-academy.jpg',
+    image: '/images/dance-academy.webp',
   },
   {
     id: 11,
     title: 'Parent-School Orientation Day',
     category: 'School Events',
     caption: 'Connecting parents and teachers for a smooth academic start.',
-    image: '/images/hero-campus.jpg',
+    image: '/images/hero-campus.webp',
   },
   {
     id: 12,
     title: 'Stage Expression & Dance Workshop',
     category: 'Cultural Programs',
     caption: 'Developing poise and confidence through regular stage practice.',
-    image: '/images/dance-academy.jpg',
+    image: '/images/dance-academy.webp',
   },
 ];
 

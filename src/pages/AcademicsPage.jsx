@@ -95,8 +95,10 @@ export default function AcademicsPage() {
           <Reveal direction="right" delay={100}>
             <div className="group rounded-3xl overflow-hidden shadow-lg border border-[#0FA958]/15 aspect-[4/3]">
               <img
-                src="/images/academics-classroom.jpg"
+                src="/images/academics-classroom.webp"
                 alt="CBSE Classroom Learning"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>

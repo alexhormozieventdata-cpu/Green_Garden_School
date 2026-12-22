@@ -34,7 +34,7 @@ const VARIANT_CONTENT = {
       { label: 'Activities', to: '/school-activities-patna' },
       { label: 'Sports Activities' },
     ],
-    image: '/images/hero-campus.jpg',
+    image: '/images/hero-campus.webp',
     highlights: [
       'Regular morning physical drills and outdoor fitness games',
       'Age-appropriate races, team relays, and group playground activities',
@@ -53,7 +53,7 @@ const VARIANT_CONTENT = {
       { label: 'Activities', to: '/school-activities-patna' },
       { label: 'Cultural Activities' },
     ],
-    image: '/images/dance-academy.jpg',
+    image: '/images/dance-academy.webp',
     highlights: [
       'Annual cultural events, Independence Day & Republic Day programs',
       'Speech, poetry recitation, drawing, and festival celebrations',
@@ -72,7 +72,7 @@ const VARIANT_CONTENT = {
       { label: 'Activities', to: '/school-activities-patna' },
       { label: 'Garden Dance Academy' },
     ],
-    image: '/images/dance-academy.jpg',
+    image: '/images/dance-academy.webp',
     highlights: [
       'Classical, folk, contemporary, and rhythm-based fitness training',
       'Focus on posture, coordination, musicality, and joyful expression',

@@ -42,6 +42,11 @@ export default function HeroSlider() {
           <img
             src={slide.image}
             alt={slide.title}
+            width="1600"
+            height="900"
+            loading={idx === activeIndex ? 'eager' : 'lazy'}
+            fetchPriority={idx === activeIndex ? 'high' : 'low'}
+            decoding="async"
             className={`w-full h-full object-cover object-center ${
               idx === activeIndex ? 'animate-ken-burns' : ''
             }`}
@@ -51,7 +56,7 @@ export default function HeroSlider() {
       ))}
 
       {/* Slide Content */}
-      <div className="relative z-10 max-w-7xl mx-auto h-full px-14 sm:px-20 flex items-center">
+      <div className="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-10 lg:px-20 flex items-center">
         <div key={current.id} className="max-w-2xl text-white animate-fade-up">
           <h2 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold leading-[1.12] tracking-tight">
             {current.title}

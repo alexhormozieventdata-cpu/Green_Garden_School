@@ -136,7 +136,7 @@ export default function HomePage() {
           <Reveal direction="right" delay={100}>
             <div className="group rounded-3xl overflow-hidden shadow-xl border border-[#0FA958]/15 aspect-[4/3] bg-[#0B3B2A]">
               <img
-                src="/images/hero-campus.jpg"
+                src="/images/hero-campus.webp"
                 alt="Green Garden Global School Jakariyapur Campus"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -202,7 +202,7 @@ export default function HomePage() {
           <Reveal direction="left">
             <div className="group rounded-3xl overflow-hidden shadow-lg border border-cyan-200 aspect-[4/3] bg-white">
               <img
-                src="/images/kids-garden.jpg"
+                src="/images/kids-garden.webp"
                 alt="Kids Garden School Play and Learn"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -301,7 +301,7 @@ export default function HomePage() {
           <Reveal direction="right" delay={100}>
             <div className="group rounded-3xl overflow-hidden shadow-xl border border-[#0FA958]/15 aspect-[4/3] bg-white">
               <img
-                src="/images/academics-classroom.jpg"
+                src="/images/academics-classroom.webp"
                 alt="CBSE Smart Classroom Academics"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -440,7 +440,7 @@ export default function HomePage() {
           <Reveal direction="right" delay={100}>
             <div className="group rounded-3xl overflow-hidden shadow-lg border border-pink-200 aspect-[4/3] bg-white">
               <img
-                src="/images/dance-academy.jpg"
+                src="/images/dance-academy.webp"
                 alt="Garden Dance Academy Students"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />

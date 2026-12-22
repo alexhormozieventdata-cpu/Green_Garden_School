@@ -52,6 +52,10 @@ export default function Navbar() {
             <img
               src="/images/branding/logo-full.png"
               alt="Green Garden Global School Emblem"
+              width="210"
+              height="112"
+              fetchPriority="high"
+              decoding="async"
               className="h-20 w-auto max-w-[150px] sm:h-24 sm:max-w-[180px] lg:h-28 lg:max-w-[210px] object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
             />
             <div className="text-center sm:text-left">

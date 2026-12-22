@@ -13,7 +13,7 @@ export const BLOG_POSTS = [
     date: '2026-03-09',
     readTime: '5 min read',
     author: 'Green Garden Global School',
-    image: '/images/hero-campus.jpg',
+    image: '/images/hero-campus.webp',
     excerpt:
       'A practical checklist for Patna parents comparing curriculum continuity, campus safety, teacher warmth, and commute convenience.',
     sections: [
@@ -42,7 +42,7 @@ export const BLOG_POSTS = [
     date: '2026-02-24',
     readTime: '4 min read',
     author: 'Green Garden Global School',
-    image: '/images/kids-garden.jpg',
+    image: '/images/kids-garden.webp',
     excerpt:
       'Understanding how the Play Group, Nursery, and Kindergarten years lay the emotional, social, and cognitive foundation for future learning.',
     sections: [
@@ -67,7 +67,7 @@ export const BLOG_POSTS = [
     date: '2026-02-10',
     readTime: '5 min read',
     author: 'Green Garden Global School',
-    image: '/images/academics-classroom.jpg',
+    image: '/images/academics-classroom.webp',
     excerpt:
       'How the CBSE framework structures conceptual understanding across Primary, Middle, and Secondary wings without unnecessary rote pressure.',
     sections: [
@@ -92,7 +92,7 @@ export const BLOG_POSTS = [
     date: '2026-01-26',
     readTime: '4 min read',
     author: 'Green Garden Global School',
-    image: '/images/kids-garden.jpg',
+    image: '/images/kids-garden.webp',
     excerpt:
       'Discover what happens inside a thoughtful Play Group and Nursery classroom and how Play & Learn builds independence.',
     sections: [
@@ -117,7 +117,7 @@ export const BLOG_POSTS = [
     date: '2026-01-12',
     readTime: '4 min read',
     author: 'Green Garden Global School',
-    image: '/images/dance-academy.jpg',
+    image: '/images/dance-academy.webp',
     excerpt:
       'Practical evening, sleep, reading, and encouragement routines parents can follow to support happy, focused learners.',
     sections: [

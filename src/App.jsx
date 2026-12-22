@@ -1,26 +1,27 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { EnquiryProvider } from './context/EnquiryContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
-import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import AcademicsPage from './pages/AcademicsPage';
-import AdmissionsPage from './pages/AdmissionsPage';
-import ClassDetailPage from './pages/ClassDetailPage';
-import FacilitiesPage from './pages/FacilitiesPage';
-import ActivitiesPage from './pages/ActivitiesPage';
-import KidsGardenPage from './pages/KidsGardenPage';
-import GalleryPage from './pages/GalleryPage';
-import EventsPage from './pages/EventsPage';
-import BlogPage from './pages/BlogPage';
-import BlogDetailPage from './pages/BlogDetailPage';
-import FaqPage from './pages/FaqPage';
-import LocalityPage from './pages/LocalityPage';
-import ContactPage from './pages/ContactPage';
-import LegalPage from './pages/LegalPage';
 import Seo from './components/Seo';
+
+const HomePage = lazy(() => import('./pages/HomePage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const AcademicsPage = lazy(() => import('./pages/AcademicsPage'));
+const AdmissionsPage = lazy(() => import('./pages/AdmissionsPage'));
+const ClassDetailPage = lazy(() => import('./pages/ClassDetailPage'));
+const FacilitiesPage = lazy(() => import('./pages/FacilitiesPage'));
+const ActivitiesPage = lazy(() => import('./pages/ActivitiesPage'));
+const KidsGardenPage = lazy(() => import('./pages/KidsGardenPage'));
+const GalleryPage = lazy(() => import('./pages/GalleryPage'));
+const EventsPage = lazy(() => import('./pages/EventsPage'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
+const BlogDetailPage = lazy(() => import('./pages/BlogDetailPage'));
+const FaqPage = lazy(() => import('./pages/FaqPage'));
+const LocalityPage = lazy(() => import('./pages/LocalityPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -39,6 +40,7 @@ export default function App() {
         <div className="min-h-screen flex flex-col bg-[#FFFCF4] text-[#1C231F] antialiased overflow-x-clip font-sans">
           <Navbar />
           <main className="flex-1">
+            <Suspense fallback={<div className="min-h-[50vh]" aria-label="Loading" />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/about-green-garden-global-school" element={<AboutPage />} />
@@ -89,6 +91,7 @@ export default function App() {
               {/* Fallback */}
               <Route path="*" element={<HomePage />} />
             </Routes>
+            </Suspense>
           </main>
           <Footer />
           <FloatingActions />

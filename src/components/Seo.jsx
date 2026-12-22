@@ -46,7 +46,7 @@ export default function Seo() {
 
   const title = `${pageTitle} | ${BASE_TITLE}`;
   const canonical = `${window.location.origin}${pathname === '/' ? '/' : pathname}`;
-  const image = `${window.location.origin}/images/hero-campus.jpg`;
+  const image = `${window.location.origin}/images/hero-campus.webp`;
 
   const schoolSchema = {
     '@context': 'https://schema.org',
