@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
 import { BookOpen, Clock, Calendar, User, ArrowRight } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -14,6 +15,13 @@ export default function BlogDetailPage() {
 
   return (
     <div>
+      <Helmet>
+        <title>{post.title} | Green Garden Global School Patna</title>
+        <meta name="description" content={post.excerpt} />
+        <meta property="og:title" content={`${post.title} | Green Garden Global School`} />
+        <meta property="og:description" content={post.excerpt} />
+        <meta property="og:image" content={post.image} />
+      </Helmet>
       <PageHero
         icon={BookOpen}
         eyebrow={post.category}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { BookOpen, CheckCircle2, ArrowRight } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -51,6 +52,10 @@ export default function AcademicsPage() {
 
   return (
     <div>
+      <Helmet>
+        <title>CBSE Curriculum in Jakariyapur, Patna | Green Garden Global School</title>
+        <meta name="description" content="Explore structured CBSE curriculum from Play Group to Class X at Green Garden Global School in Patna." />
+      </Helmet>
       <PageHero
         icon={BookOpen}
         eyebrow="Academics"

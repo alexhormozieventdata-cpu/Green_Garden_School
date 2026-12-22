@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Images, ZoomIn } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import BottomCtaCard from '../components/BottomCtaCard';
@@ -22,6 +23,10 @@ export default function GalleryPage() {
 
   return (
     <div>
+      <Helmet>
+        <title>School Gallery in Jakariyapur, Patna | Green Garden Global School</title>
+        <meta name="description" content="View campus, classroom, activity and student gallery photos from Green Garden Global School, Patna." />
+      </Helmet>
       <PageHero
         icon={Images}
         eyebrow="Campus Life"

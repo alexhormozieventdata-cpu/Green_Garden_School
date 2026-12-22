@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Trophy, Music, Sparkles, CheckCircle2, ArrowRight } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -90,6 +91,10 @@ export default function ActivitiesPage({ variant = 'all' }) {
 
   return (
     <div>
+      <Helmet>
+        <title>{variant === 'dance' ? 'Garden Dance Academy Patna' : variant === 'sports' ? 'School Sports Activities Patna' : variant === 'cultural' ? 'Cultural Activities at School Patna' : 'School Activities in Patna'} | Green Garden Global School</title>
+        <meta name="description" content="Sports, dance, music, art and co-curricular activities for students at Green Garden Global School in Patna." />
+      </Helmet>
       <PageHero
         icon={cfg.icon}
         eyebrow={cfg.eyebrow}

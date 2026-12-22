@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { GraduationCap, CheckCircle2, Phone, ArrowRight, Clock } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -36,6 +37,10 @@ export default function ClassDetailPage() {
 
   return (
     <div>
+      <Helmet>
+        <title>{current.name} Admission in Jakariyapur, Patna | Green Garden Global School</title>
+        <meta name="description" content={`${current.name} admission and learning information at Green Garden Global School, Jakariyapur, Patna.`} />
+      </Helmet>
       <PageHero
         icon={GraduationCap}
         eyebrow={current.stage}

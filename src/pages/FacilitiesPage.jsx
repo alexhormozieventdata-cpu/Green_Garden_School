@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -8,6 +9,10 @@ import { FACILITIES_DATA } from '../data/schoolData';
 export default function FacilitiesPage() {
   return (
     <div>
+      <Helmet>
+        <title>School Facilities in Jakariyapur, Patna | Green Garden Global School</title>
+        <meta name="description" content="Explore classrooms, library, sports and student facilities at Green Garden Global School in Jakariyapur, Patna." />
+      </Helmet>
       <PageHero
         icon={ShieldCheck}
         eyebrow="Campus Infrastructure"

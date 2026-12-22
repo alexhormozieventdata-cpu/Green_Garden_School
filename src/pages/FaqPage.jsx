@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { HelpCircle, ChevronDown, Search } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import BottomCtaCard from '../components/BottomCtaCard';
@@ -17,6 +18,10 @@ export default function FaqPage() {
 
   return (
     <div>
+      <Helmet>
+        <title>School Admission FAQs Patna | Green Garden Global School</title>
+        <meta name="description" content="Answers to admission, CBSE, preschool, transport and facilities questions at Green Garden Global School, Patna." />
+      </Helmet>
       <PageHero
         icon={HelpCircle}
         eyebrow="Help & Guidance"

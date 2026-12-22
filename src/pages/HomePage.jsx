@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import {
   GraduationCap,
@@ -59,6 +60,10 @@ export default function HomePage() {
 
   return (
     <div>
+      <Helmet>
+        <title>Green Garden Global School | Best CBSE School in Jakariyapur, Patna</title>
+        <meta name="description" content="Green Garden Global School offers Play Group to Class X admission with CBSE curriculum in Jakariyapur, Patna, Bihar." />
+      </Helmet>
       {/* 1. Hero Slider */}
       <HeroSlider />
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Building2, CheckCircle2, ArrowRight, Eye, Target, Sparkles, Compass } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -38,6 +39,10 @@ const PILLARS = [
 export default function AboutPage() {
   return (
     <div>
+      <Helmet>
+        <title>About Green Garden Global School | Patna</title>
+        <meta name="description" content="Learn about Green Garden Global School, its CBSE curriculum, teaching approach and campus in Jakariyapur, Patna." />
+      </Helmet>
       <PageHero
         icon={Building2}
         eyebrow="About Our School"

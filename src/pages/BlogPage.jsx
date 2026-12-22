@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { BookOpen, Clock, ArrowRight } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -24,6 +25,10 @@ export default function BlogPage() {
 
   return (
     <div>
+      <Helmet>
+        <title>School Blog for Patna Parents | Green Garden Global School</title>
+        <meta name="description" content="Education guides, admission information and parenting articles from Green Garden Global School, Patna." />
+      </Helmet>
       <PageHero
         icon={BookOpen}
         eyebrow="Parent Resources"

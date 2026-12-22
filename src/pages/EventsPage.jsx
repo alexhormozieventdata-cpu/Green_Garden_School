@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { CalendarDays, Phone, Sparkles, Trophy, Music, Flag } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import BottomCtaCard from '../components/BottomCtaCard';
@@ -33,6 +34,10 @@ export default function EventsPage() {
 
   return (
     <div>
+      <Helmet>
+        <title>School Events in Patna | Green Garden Global School</title>
+        <meta name="description" content="Annual functions, sports meets, festivals and school celebrations at Green Garden Global School, Patna." />
+      </Helmet>
       <PageHero
         icon={CalendarDays}
         eyebrow="School Calendar"

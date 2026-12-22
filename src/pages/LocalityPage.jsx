@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { MapPin, CheckCircle2, Phone, Navigation, Bus } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -17,6 +18,10 @@ export default function LocalityPage() {
 
   return (
     <div>
+      <Helmet>
+        <title>{data.title} | Green Garden Global School</title>
+        <meta name="description" content={data.subtitle} />
+      </Helmet>
       <PageHero
         icon={MapPin}
         eyebrow={`Serving ${data.name}, Patna`}

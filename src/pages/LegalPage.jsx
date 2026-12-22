@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Shield } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { SCHOOL_INFO } from '../data/schoolData';
@@ -8,6 +9,10 @@ export default function LegalPage({ type = 'privacy' }) {
 
   return (
     <div>
+      <Helmet>
+        <title>{isPrivacy ? 'Privacy Policy' : 'Terms & Conditions'} | Green Garden Global School Patna</title>
+        <meta name="description" content={isPrivacy ? 'Privacy policy for admission enquiries and website use at Green Garden Global School, Patna.' : 'Website terms and conditions for Green Garden Global School, Patna.'} />
+      </Helmet>
       <PageHero
         icon={Shield}
         eyebrow="School Information"

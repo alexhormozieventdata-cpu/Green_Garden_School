@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { GraduationCap, Phone, MessageCircle, Send, HelpCircle, CheckCircle2, FileText } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -88,6 +89,10 @@ export default function AdmissionsPage() {
 
   return (
     <div>
+      <Helmet>
+        <title>School Admission in Jakariyapur, Patna | Green Garden Global School</title>
+        <meta name="description" content="Admission open for Play Group, Nursery, LKG, UKG, Primary, Middle and Secondary classes in Patna." />
+      </Helmet>
       <PageHero
         icon={GraduationCap}
         eyebrow="Admissions Open"

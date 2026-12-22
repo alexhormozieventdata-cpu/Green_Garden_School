@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Smile, CheckCircle2, ArrowRight, Palette, BookHeart, Music2 } from 'lucide-react';
 import PageHero from '../components/PageHero';
@@ -46,6 +47,10 @@ export default function KidsGardenPage({ mode = 'overview' }) {
 
   return (
     <div>
+      <Helmet>
+        <title>{`${current.title} | Patna`}</title>
+        <meta name="description" content={current.subtitle} />
+      </Helmet>
       <PageHero
         icon={Smile}
         eyebrow="Early Years Unit"

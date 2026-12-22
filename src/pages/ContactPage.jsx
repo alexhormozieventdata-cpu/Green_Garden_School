@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { MapPin, Phone, MessageCircle, Navigation, Send, CheckCircle2 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { SCHOOL_INFO } from '../data/schoolData';
@@ -40,6 +41,10 @@ export default function ContactPage() {
 
   return (
     <div>
+      <Helmet>
+        <title>Contact Green Garden Global School, Patna</title>
+        <meta name="description" content="Contact Green Garden Global School at Hanuman Chowk, Jakariyapur, Patna for admission and WhatsApp enquiries." />
+      </Helmet>
       <PageHero
         icon={Phone}
         eyebrow="Get in Touch"
