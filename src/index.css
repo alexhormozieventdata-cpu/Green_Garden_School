@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FFFCF4;
+    color: #1C231F;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+.school-title-shadow {
+  text-shadow: 0 1px 0 rgba(11, 59, 42, 0.14);
+}
+
+.hero-gradient-overlay {
+  background: linear-gradient(
+    115deg,
+    rgba(11, 122, 67, 0.92) 0%,
+    rgba(11, 122, 67, 0.78) 48%,
+    rgba(11, 59, 42, 0.42) 100%
+  );
+}
+
+.cta-gradient-banner {
+  background: linear-gradient(120deg, rgba(11, 122, 67, 0.94), rgba(14, 124, 147, 0.88));
+}
+
+.page-hero-gradient {
+  background: linear-gradient(120deg, #0B7A43 0%, #0E7C93 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
