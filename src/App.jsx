@@ -20,6 +20,7 @@ import FaqPage from './pages/FaqPage';
 import LocalityPage from './pages/LocalityPage';
 import ContactPage from './pages/ContactPage';
 import LegalPage from './pages/LegalPage';
+import Seo from './components/Seo';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -33,6 +34,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <EnquiryProvider>
+        <Seo />
         <ScrollToTop />
         <div className="min-h-screen flex flex-col bg-[#FFFCF4] text-[#1C231F] antialiased overflow-x-clip font-sans">
           <Navbar />
@@ -76,6 +78,8 @@ export default function App() {
               <Route path="/school-near-rohani-nagar-patna" element={<LocalityPage />} />
               <Route path="/school-near-ashok-chak-patna" element={<LocalityPage />} />
               <Route path="/school-near-nandlal-chhapra-patna" element={<LocalityPage />} />
+              <Route path="/school-near-samptatchak-patna" element={<LocalityPage />} />
+              <Route path="/school-near-agamkuan-patna" element={<LocalityPage />} />
 
               {/* Contact & Legal */}
               <Route path="/contact-green-garden-global-school" element={<ContactPage />} />

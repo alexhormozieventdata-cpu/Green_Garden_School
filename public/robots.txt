@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alexhormozieventdata-cpu.github.io/Green_Garden_School/sitemap.xml

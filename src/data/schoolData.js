@@ -19,6 +19,8 @@ export const SCHOOL_INFO = {
   timingsNote: 'Open all working days',
   localities: [
     'Jakariyapur',
+    'Samptatchak',
+    'Agamkuan',
     'Pahari',
     'Rohani Nagar',
     'Ashok Chak',
@@ -75,6 +77,8 @@ export const NAV_ITEMS = [
       { label: 'Near Rohani Nagar', path: '/school-near-rohani-nagar-patna' },
       { label: 'Near Ashok Chak', path: '/school-near-ashok-chak-patna' },
       { label: 'Near Nandlal Chhapra', path: '/school-near-nandlal-chhapra-patna' },
+      { label: 'Near Samptatchak', path: '/school-near-samptatchak-patna' },
+      { label: 'Near Agamkuan', path: '/school-near-agamkuan-patna' },
     ],
   },
   { label: 'Contact', path: '/contact-green-garden-global-school' },
@@ -654,6 +658,58 @@ export const LOCALITIES_DATA = {
       {
         q: 'When can parents contact the admission desk?',
         a: 'Our admission desk is open on all working days. You can call 9334317038 or message on WhatsApp anytime.',
+      },
+    ],
+  },
+  '/school-near-samptatchak-patna': {
+    name: 'Samptatchak',
+    title: 'School Near Samptatchak, Patna',
+    subtitle: 'CBSE admission and preschool education close to Samptatchak.',
+    intro:
+      'Green Garden Global School is a convenient education option for families near Samptatchak, with a campus at Hanuman Chowk, Jakariyapur and programs from Play Group to Class X.',
+    expectations: [
+      'Easy commute from Samptatchak to Hanuman Chowk, Jakariyapur',
+      'Kids Garden preschool programs for toddlers and kindergarten children',
+      'CBSE curriculum support from primary through secondary classes',
+    ],
+    qas: [
+      {
+        q: 'Is Green Garden Global School near Samptatchak?',
+        a: 'Yes, the campus is in Jakariyapur at Hanuman Chowk and is conveniently reachable from Samptatchak.',
+      },
+      {
+        q: 'Can Samptatchak parents enquire for admission?',
+        a: 'Yes. Call 9334317038, use the website enquiry form, or message the school on WhatsApp.',
+      },
+      {
+        q: 'Which classes are available?',
+        a: 'The school offers Play Group, Nursery, LKG, UKG and Classes I to X.',
+      },
+    ],
+  },
+  '/school-near-agamkuan-patna': {
+    name: 'Agamkuan',
+    title: 'School Near Agamkuan, Patna',
+    subtitle: 'Trusted CBSE and preschool education near Agamkuan.',
+    intro:
+      'Families living around Agamkuan can reach Green Garden Global School in Jakariyapur for structured preschool learning and the CBSE curriculum through Class X.',
+    expectations: [
+      'Convenient access from Agamkuan to the Jakariyapur campus',
+      'Safe, activity-based early education in the Kids Garden School unit',
+      'Academic, sports and cultural development through secondary classes',
+    ],
+    qas: [
+      {
+        q: 'How do families from Agamkuan reach the school?',
+        a: 'The campus is at Hanuman Chowk, near Patliputra Marble, Jakariyapur. Use Google Maps or call for pickup details.',
+      },
+      {
+        q: 'Do you offer school transport near Agamkuan?',
+        a: 'Transport availability can vary by route and seat demand. Please contact 9334317038 for the latest nearby pickup options.',
+      },
+      {
+        q: 'Are admissions open?',
+        a: 'Admissions are open for eligible classes based on seat availability.',
       },
     ],
   },
