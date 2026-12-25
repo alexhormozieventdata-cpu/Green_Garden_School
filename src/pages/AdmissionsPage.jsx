@@ -5,6 +5,7 @@ import { GraduationCap, Phone, MessageCircle, Send, HelpCircle, CheckCircle2, Fi
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import { SCHOOL_INFO } from '../data/schoolData';
+import { sendSchoolEmail } from '../lib/email';
 
 const CLASS_OPTIONS = [
   'Play Group',
@@ -58,33 +59,35 @@ export default function AdmissionsPage() {
     previousSchool: '',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const lines = [
-      'Hello Green Garden Global School,',
-      '*Admission Enquiry*',
-      `Parent/Guardian Name: ${formData.parentName}`,
-      `Student Name: ${formData.studentName}`,
-      `Contact Number: ${formData.phone}`,
-      formData.email ? `Email: ${formData.email}` : null,
-      `Class Applying For: ${formData.classApplying}`,
-      formData.previousSchool ? `Previous School: ${formData.previousSchool}` : null,
-      formData.message ? `Message: ${formData.message}` : null,
-    ].filter(Boolean);
-
-    window.open(
-      `${SCHOOL_INFO.whatsappBase}?text=${encodeURIComponent(lines.join('\n'))}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
-    setSubmitted(true);
+    setStatus('sending');
+    setErrorMessage('');
+    try {
+      await sendSchoolEmail({
+        templateType: 'admission',
+        formType: 'Admission Enquiry',
+        name: formData.parentName,
+        phone: formData.phone,
+        email: formData.email,
+        message: formData.message,
+        studentName: formData.studentName,
+        classApplying: formData.classApplying,
+        previousSchool: formData.previousSchool,
+      });
+      setStatus('success');
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : 'Enquiry could not be sent. Please try again.');
+      setStatus('error');
+    }
   };
 
   return (
@@ -189,21 +192,21 @@ export default function AdmissionsPage() {
                 Admission enquiry form
               </h2>
               <p className="mt-1.5 text-sm text-[#3A453E]">
-                Fill this in and we&apos;ll reach out on WhatsApp.
+                Fill this in and we&apos;ll reach out by email.
               </p>
 
-              {submitted ? (
+              {status === 'success' ? (
                 <div className="mt-6 rounded-2xl bg-emerald-50 border border-[#0FA958]/20 p-6 text-center space-y-3 animate-scale-in">
                   <CheckCircle2 className="w-10 h-10 text-[#0B7A43] mx-auto" />
                   <h3 className="font-serif text-xl font-bold text-[#0B7A43]">
-                    Enquiry Opened in WhatsApp!
+                    Enquiry sent successfully!
                   </h3>
                   <p className="text-sm text-[#3A453E]">
                     Thank you for reaching out regarding <strong>{formData.studentName}</strong>.
                   </p>
                   <button
                     type="button"
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => setStatus('idle')}
                     className="rounded-full bg-[#0B7A43] text-white text-sm font-semibold px-5 py-2"
                   >
                     Submit Another Enquiry
@@ -321,12 +324,20 @@ export default function AdmissionsPage() {
                     />
                   </div>
 
+                  {status === 'error' && (
+                    <p role="alert" className="text-sm text-red-700">
+                      {errorMessage}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
+                    disabled={status === 'sending'}
+                    aria-busy={status === 'sending'}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F5A623] hover:bg-[#C97F0F] hover:-translate-y-0.5 text-white font-semibold text-sm py-3.5 px-6 shadow-sm hover:shadow-md transition-all"
                   >
                     <Send className="w-4 h-4" />
-                    <span>Send Enquiry via WhatsApp</span>
+                    <span>{status === 'sending' ? 'Sending Enquiry...' : 'Send Enquiry'}</span>
                   </button>
                 </form>
               )}

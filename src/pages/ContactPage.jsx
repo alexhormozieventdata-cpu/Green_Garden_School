@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { MapPin, Phone, MessageCircle, Navigation, Send, CheckCircle2 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { SCHOOL_INFO } from '../data/schoolData';
+import { sendSchoolEmail } from '../lib/email';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -12,31 +13,33 @@ export default function ContactPage() {
     subject: '',
     message: '',
   });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const lines = [
-      'Hello Green Garden Global School,',
-      '*Contact Message*',
-      `Name: ${formData.name}`,
-      `Phone Number: ${formData.phone}`,
-      formData.email ? `Email: ${formData.email}` : null,
-      formData.subject ? `Subject: ${formData.subject}` : null,
-      `Message: ${formData.message}`,
-    ].filter(Boolean);
-
-    window.open(
-      `${SCHOOL_INFO.whatsappBase}?text=${encodeURIComponent(lines.join('\n'))}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
-    setSent(true);
+    setStatus('sending');
+    setErrorMessage('');
+    try {
+      await sendSchoolEmail({
+        templateType: 'contact',
+        formType: 'Contact Message',
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+      });
+      setStatus('success');
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : 'Message could not be sent. Please try again.');
+      setStatus('error');
+    }
   };
 
   return (
@@ -116,15 +119,18 @@ export default function ContactPage() {
               Questions about admissions, classes, or transport? Message us directly.
             </p>
 
-            {sent ? (
+            {status === 'success' ? (
               <div className="mt-6 rounded-2xl bg-emerald-50 border border-[#0FA958]/20 p-6 text-center space-y-3">
                 <CheckCircle2 className="w-10 h-10 text-[#0B7A43] mx-auto" />
                 <h3 className="font-serif text-xl font-bold text-[#0B7A43]">
-                  Message Prepared in WhatsApp!
+                  Message sent successfully!
                 </h3>
+                <p className="text-sm text-[#3A453E]">
+                  Thank you for contacting us. Our school team will get back to you soon.
+                </p>
                 <button
                   type="button"
-                  onClick={() => setSent(false)}
+                  onClick={() => setStatus('idle')}
                   className="rounded-full bg-[#0B7A43] text-white text-sm font-semibold px-5 py-2"
                 >
                   Send Another Message
@@ -207,12 +213,20 @@ export default function ContactPage() {
                   />
                 </div>
 
+                {status === 'error' && (
+                  <p role="alert" className="text-sm text-red-700">
+                    {errorMessage}
+                  </p>
+                )}
+
                 <button
                   type="submit"
+                  disabled={status === 'sending'}
+                  aria-busy={status === 'sending'}
                   className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F5A623] hover:bg-[#C97F0F] text-white font-semibold text-sm py-3 px-6 transition"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Send Message via WhatsApp</span>
+                  <span>{status === 'sending' ? 'Sending...' : 'Send Message'}</span>
                 </button>
               </form>
             )}

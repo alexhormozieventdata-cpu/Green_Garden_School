@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Send, Phone, CheckCircle2 } from 'lucide-react';
 import { SCHOOL_INFO } from '../data/schoolData';
+import { sendSchoolEmail } from '../lib/email';
 
 const CLASS_OPTIONS = [
   'Play Group',
@@ -29,11 +30,13 @@ export default function AdmissionEnquiryModal({ isOpen, onClose, defaultClass = 
     previousSchool: '',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     if (isOpen) {
-      setSubmitted(false);
+      setStatus('idle');
+      setErrorMessage('');
       setFormData((prev) => ({
         ...prev,
         classApplying: defaultClass || prev.classApplying,
@@ -56,23 +59,27 @@ export default function AdmissionEnquiryModal({ isOpen, onClose, defaultClass = 
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const lines = [
-      'Hello Green Garden Global School,',
-      '*Admission Enquiry*',
-      `Parent/Guardian Name: ${formData.parentName}`,
-      `Student Name: ${formData.studentName}`,
-      `Contact Number: ${formData.phone}`,
-      formData.email ? `Email: ${formData.email}` : null,
-      `Class Applying For: ${formData.classApplying}`,
-      formData.previousSchool ? `Previous School: ${formData.previousSchool}` : null,
-      formData.message ? `Message: ${formData.message}` : null,
-    ].filter(Boolean);
-
-    const whatsappUrl = `${SCHOOL_INFO.whatsappBase}?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    setSubmitted(true);
+    setStatus('sending');
+    setErrorMessage('');
+    try {
+      await sendSchoolEmail({
+        templateType: 'admission',
+        formType: 'Admission Enquiry',
+        name: formData.parentName,
+        phone: formData.phone,
+        email: formData.email,
+        message: formData.message,
+        studentName: formData.studentName,
+        classApplying: formData.classApplying,
+        previousSchool: formData.previousSchool,
+      });
+      setStatus('success');
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : 'Enquiry could not be sent. Please try again.');
+      setStatus('error');
+    }
   };
 
   return (
@@ -93,7 +100,7 @@ export default function AdmissionEnquiryModal({ isOpen, onClose, defaultClass = 
               Admission enquiry
             </h2>
             <p className="text-xs sm:text-sm text-white/85 mt-0.5">
-              Fill this in and we&apos;ll reach out on WhatsApp.
+              Fill this in and we&apos;ll reach out by email.
             </p>
           </div>
           <button
@@ -107,21 +114,21 @@ export default function AdmissionEnquiryModal({ isOpen, onClose, defaultClass = 
         </div>
 
         <div className="p-6 max-h-[82vh] overflow-y-auto">
-          {submitted ? (
+          {status === 'success' ? (
             <div className="text-center py-6 space-y-4">
               <div className="mx-auto w-14 h-14 rounded-full bg-emerald-100 text-[#0B7A43] flex items-center justify-center">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h3 className="font-serif text-xl font-bold text-[#0B7A43]">
-                Enquiry Ready on WhatsApp!
+                Enquiry sent successfully!
               </h3>
               <p className="text-sm text-[#3A453E] max-w-sm mx-auto">
-                Your enquiry details for <strong>{formData.studentName}</strong> ({formData.classApplying}) have been prepared in WhatsApp.
+                Thank you. We&apos;ve received your enquiry for <strong>{formData.studentName}</strong> ({formData.classApplying}) and will contact you soon.
               </p>
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => setStatus('idle')}
                   className="px-4 py-2 rounded-full border border-[#0B7A43] text-[#0B7A43] text-sm font-semibold hover:bg-[#0B7A43]/5"
                 >
                   Send Another Enquiry
@@ -247,12 +254,20 @@ export default function AdmissionEnquiryModal({ isOpen, onClose, defaultClass = 
                 />
               </div>
 
+              {status === 'error' && (
+                <p role="alert" className="text-sm text-red-700">
+                  {errorMessage}
+                </p>
+              )}
+
               <button
                 type="submit"
+                disabled={status === 'sending'}
+                aria-busy={status === 'sending'}
                 className="w-full flex items-center justify-center gap-2 rounded-full bg-[#F5A623] hover:bg-[#C97F0F] text-white font-semibold py-3 px-6 text-sm shadow-md transition"
               >
                 <Send className="w-4 h-4" />
-                Send Enquiry via WhatsApp
+                {status === 'sending' ? 'Sending Enquiry...' : 'Send Enquiry'}
               </button>
 
               <p className="text-center text-xs text-[#5B6B62] flex items-center justify-center gap-1.5 pt-1">
