@@ -260,10 +260,6 @@ export default function AdmissionEnquiryModal({ isOpen, onClose, defaultClass = 
                 Prefer to talk? Call{' '}
                 <a href={SCHOOL_INFO.telPrimary} className="font-semibold text-[#0B7A43] hover:underline">
                   {SCHOOL_INFO.phonePrimary}
-                </a>{' '}
-                or{' '}
-                <a href={SCHOOL_INFO.telSecondary} className="font-semibold text-[#0B7A43] hover:underline">
-                  {SCHOOL_INFO.phoneSecondary}
                 </a>
               </p>
             </form>

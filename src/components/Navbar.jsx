@@ -35,18 +35,41 @@ export default function Navbar() {
           <p className="font-medium tracking-wide">
             Admissions Open — Play Group to Class X · Explore Kids Garden School (Play &amp; Learn)
           </p>
-          <a
-            href={SCHOOL_INFO.telPrimary}
-            className="inline-flex items-center gap-1.5 font-semibold hover:text-[#FFD84D] transition"
-          >
-            <Phone className="w-3.5 h-3.5" />
-            <span>{SCHOOL_INFO.phonePrimary}</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={SCHOOL_INFO.telPrimary}
+              className="inline-flex items-center gap-1.5 font-semibold hover:text-[#FFD84D] transition"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              <span>{SCHOOL_INFO.phonePrimary}</span>
+            </a>
+            <div className="flex items-center gap-1.5" aria-label="Social media profiles">
+              <a href="https://www.facebook.com/profile.php?id=61594012810574" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="w-7 h-7 rounded-full bg-[#1877F2] text-white flex items-center justify-center hover:scale-110 transition-transform">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="w-4 h-4" fill="currentColor">
+                  <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z" />
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/gardengroupscho" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="w-7 h-7 rounded-full bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#FCAF45] text-white flex items-center justify-center hover:scale-110 transition-transform">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a href="https://www.youtube.com/@vikashparshad1886" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" className="w-7 h-7 rounded-full bg-[#FF0000] text-white flex items-center justify-center hover:scale-110 transition-transform">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="w-4 h-4" fill="currentColor">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+                </svg>
+              </a>
+              
+            </div>
+          </div>
         </div>
       </div>
 
       {/* 2. Main Brand Banner */}
-      <header className="bg-white border-b-4 border-[#F5A623]">
+      <div className="sticky top-0 z-50">
+      <header className="bg-white border-b-4 border-[#F5A623] shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-3 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <Link to="/" className="group flex items-center gap-3 sm:gap-5">
             <img
@@ -86,13 +109,6 @@ export default function Navbar() {
               <Phone className="w-4 h-4 text-[#0FA958]" />
               <span>Mob. {SCHOOL_INFO.phonePrimary}</span>
             </a>
-            <a
-              href={SCHOOL_INFO.telSecondary}
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B7A43] hover:text-[#0B3B2A] transition"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#0FA958]" />
-              <span>{SCHOOL_INFO.phoneSecondary}</span>
-            </a>
             <button
               type="button"
               onClick={() => openEnquiryModal()}
@@ -107,7 +123,7 @@ export default function Navbar() {
       {/* 3. Sticky Navigation Bar */}
       <nav
         aria-label="Primary navigation"
-        className="sticky top-0 z-50 bg-[#0B7A43] text-white shadow-md shadow-black/10"
+        className="bg-[#0B7A43] text-white shadow-md shadow-black/10"
       >
         <div className="max-w-7xl mx-auto px-4">
           {/* Desktop Menu */}
@@ -265,6 +281,7 @@ export default function Navbar() {
           </div>
         )}
       </nav>
+      </div>
     </>
   );
 }

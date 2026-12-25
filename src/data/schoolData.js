@@ -5,17 +5,15 @@ export const SCHOOL_INFO = {
   curriculum: 'Play Group to Xth (C.B.S.E. Curriculum)',
   addressShort: 'Hanuman Chowk, Jakariyapur, Patna-800 007',
   addressFull: 'Hanuman Chowk, Near Patliputra Marble, Jakariyapur, Patna, Bihar – 800007',
-  phonePrimary: '9334317038',
-  phoneSecondary: '9472989155',
+  phonePrimary: '+91 9334317038',
   telPrimary: 'tel:+919334317038',
-  telSecondary: 'tel:+919472989155',
   whatsappBase: 'https://wa.me/919334317038',
   whatsappDefaultUrl:
     'https://wa.me/919334317038?text=Hello%20Green%20Garden%20Global%20School%2C%20I%20would%20like%20to%20know%20more%20about%20admission%20and%20school%20information.',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Hanuman+Chowk,+Near+Patliputra+Marble,+Jakariyapur,+Patna,+Bihar+800007',
   mapsEmbedUrl:
-    'https://www.google.com/maps?q=Hanuman%20Chowk%2C%20Near%20Patliputra%20Marble%2C%20Jakariyapur%2C%20Patna%2C%20Bihar%20%E2%80%93%20800007&output=embed',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14394.840259205655!2d85.16409516334538!3d25.581311111210596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f2a767c1201165%3A0xce6bdcec33e45870!2sGreen%20Garden%20Global%20School!5e0!3m2!1sen!2sin!4v1798182871252!5m2!1sen!2sin',
   timingsNote: 'Open all working days',
   localities: [
     'Jakariyapur',
@@ -522,7 +520,7 @@ export const FAQS_DATA = [
   {
     question: 'How can parents submit an admission enquiry?',
     answer:
-      'Parents can click the "Admission Enquiry" button anywhere on this website to send details directly via WhatsApp, visit the Admission page form, or call 9334317038 / 9472989155.',
+      'Parents can click the "Admission Enquiry" button anywhere on this website to send details directly via WhatsApp, visit the Admission page form, or call +91 9334317038.',
   },
   {
     question: 'What is Kids Garden School?',
@@ -537,7 +535,7 @@ export const FAQS_DATA = [
   {
     question: 'What are the official contact numbers for school enquiries?',
     answer:
-      'You can reach the school office at 9334317038 or 9472989155 on all working days.',
+      'You can reach the school office at +91 9334317038 on all working days.',
   },
   {
     question: 'Can parents visit the campus before taking admission?',
@@ -579,7 +577,7 @@ export const LOCALITIES_DATA = {
       },
       {
         q: 'Does the school provide transport to Pahari?',
-        a: 'Yes, transport options serve nearby areas including Pahari. Please call 9334317038 for current pickup point details.',
+        a: 'Yes, transport options serve nearby areas including Pahari. Please call +91 9334317038 for current pickup point details.',
       },
     ],
   },
@@ -601,7 +599,7 @@ export const LOCALITIES_DATA = {
       },
       {
         q: 'Can we visit the school from Rohani Nagar for a campus tour?',
-        a: 'Certainly. Visit Hanuman Chowk, Near Patliputra Marble, Jakariyapur on any working day or call 9334317038 beforehand.',
+        a: 'Certainly. Visit Hanuman Chowk, Near Patliputra Marble, Jakariyapur on any working day or call +91 9334317038 beforehand.',
       },
       {
         q: 'Are extracurriculars like dance and sports included?',
@@ -627,7 +625,7 @@ export const LOCALITIES_DATA = {
       },
       {
         q: 'How do I enquire for admission from Ashok Chak?',
-        a: 'Use our quick Admission Enquiry form on this website or call 9334317038 / 9472989155.',
+        a: 'Use our quick Admission Enquiry form on this website or call +91 9334317038.',
       },
       {
         q: 'What age groups can apply?',
@@ -657,7 +655,7 @@ export const LOCALITIES_DATA = {
       },
       {
         q: 'When can parents contact the admission desk?',
-        a: 'Our admission desk is open on all working days. You can call 9334317038 or message on WhatsApp anytime.',
+        a: 'Our admission desk is open on all working days. You can call +91 9334317038 or message on WhatsApp anytime.',
       },
     ],
   },
@@ -679,7 +677,7 @@ export const LOCALITIES_DATA = {
       },
       {
         q: 'Can Samptatchak parents enquire for admission?',
-        a: 'Yes. Call 9334317038, use the website enquiry form, or message the school on WhatsApp.',
+        a: 'Yes. Call +91 9334317038, use the website enquiry form, or message the school on WhatsApp.',
       },
       {
         q: 'Which classes are available?',
@@ -705,7 +703,7 @@ export const LOCALITIES_DATA = {
       },
       {
         q: 'Do you offer school transport near Agamkuan?',
-        a: 'Transport availability can vary by route and seat demand. Please contact 9334317038 for the latest nearby pickup options.',
+        a: 'Transport availability can vary by route and seat demand. Please contact +91 9334317038 for the latest nearby pickup options.',
       },
       {
         q: 'Are admissions open?',

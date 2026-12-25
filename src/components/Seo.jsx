@@ -53,7 +53,7 @@ export default function Seo() {
     '@type': 'School',
     name: SCHOOL_INFO.shortName,
     url: window.location.origin,
-    telephone: `+91-${SCHOOL_INFO.phonePrimary}`,
+    telephone: SCHOOL_INFO.phonePrimary.replace(/\s/g, ''),
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Hanuman Chowk, Near Patliputra Marble, Jakariyapur',

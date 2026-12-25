@@ -34,20 +34,39 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.15fr_1fr_1fr] gap-10">
           {/* Column 1: Brand & Contact */}
           <div className="space-y-4">
-            <Link
-              to="/"
-              className="inline-flex items-center justify-center bg-white rounded-xl px-4 py-2.5 shadow-sm min-h-16"
-            >
-              <img
-                src="/images/branding/logo-full.png"
-                alt="Green Garden Global School"
-                width="280"
-                height="64"
-                loading="lazy"
-                decoding="async"
-                className="h-14 sm:h-16 w-auto max-w-[280px] object-contain"
-              />
-            </Link>
+            <div className="inline-flex max-w-full items-center gap-3 rounded-xl bg-white px-4 py-2.5 shadow-sm">
+              <Link
+                to="/"
+                className="shrink-0"
+                aria-label="Go to Green Garden Global School home"
+              >
+                <img
+                  src="/images/branding/logo-full.png"
+                  alt="Green Garden Global School"
+                  width="280"
+                  height="64"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-12 sm:h-14 w-auto max-w-[120px] sm:max-w-[150px] object-contain"
+                />
+              </Link>
+              <a
+                href="http://localhost:5173/"
+                className="text-[#0B3B2A] leading-tight min-w-0"
+                aria-label="Green Garden Global School, a unit of Kids Garden School"
+              >
+                <span className="block whitespace-nowrap font-serif text-[11px] sm:text-[14px] lg:text-[16px] leading-tight tracking-tight font-extrabold text-[#0B7A43]">
+                  GREEN GARDEN GLOBAL SCHOOL
+                </span>
+                <span className="inline-block mt-1 rounded-full bg-[#FFD84D] text-[#3A2A0A] text-[9px] sm:text-xs font-bold px-3 py-0.5">
+                  (A Unit of Kids Garden School)
+                </span>
+                
+                <span className="block text-[9px] mt-1 sm:text-xs">
+                  Play Group to Xth (C.B.S.E. Curriculum)
+                </span>
+              </a>
+            </div>
             <p className="text-sm text-white/80 leading-relaxed max-w-md">
               A caring, structured CBSE learning environment from Play Group to Class X, nurturing curious young minds at our Jakariyapur campus in Patna.
             </p>
@@ -64,13 +83,6 @@ export default function Footer() {
                 >
                   <Phone className="w-4 h-4 text-[#F5A623]" />
                   <span>{SCHOOL_INFO.phonePrimary}</span>
-                </a>
-                <a
-                  href={SCHOOL_INFO.telSecondary}
-                  className="inline-flex items-center gap-1.5 hover:text-[#FFD84D] transition font-semibold"
-                >
-                  <Phone className="w-4 h-4 text-[#F5A623]" />
-                  <span>{SCHOOL_INFO.phoneSecondary}</span>
                 </a>
               </div>
             </div>
@@ -108,9 +120,28 @@ export default function Footer() {
               </a>
             </div>
 
-            <p className="text-xs text-white/60 pt-1">
-              Follow us · Social profile links coming soon.
-            </p>
+            <div className="pt-1">
+              <p className="text-xs text-white/70 mb-2">Follow us</p>
+              <div className="flex items-center gap-2.5" aria-label="Social media">
+                <a href="https://www.facebook.com/profile.php?id=61594012810574" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" className="w-9 h-9 rounded-full bg-[#1877F2] text-white flex items-center justify-center hover:scale-110 transition-transform">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="w-5 h-5" fill="currentColor">
+                    <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4Z" />
+                  </svg>
+                </a>
+                <a href="https://www.instagram.com/gardengroupscho" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" className="w-9 h-9 rounded-full bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#FCAF45] text-white flex items-center justify-center hover:scale-110 transition-transform">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+                <a href="https://www.youtube.com/@vikashparshad1886" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" className="w-9 h-9 rounded-full bg-[#FF0000] text-white flex items-center justify-center hover:scale-110 transition-transform">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="w-5 h-5" fill="currentColor">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Column 2: Quick Links */}

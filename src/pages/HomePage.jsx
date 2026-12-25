@@ -696,13 +696,6 @@ export default function HomePage() {
                   <Phone className="w-4 h-4 text-[#0FA958]" />
                   <span>{SCHOOL_INFO.phonePrimary}</span>
                 </a>
-                <a
-                  href={SCHOOL_INFO.telSecondary}
-                  className="inline-flex items-center gap-2 font-bold text-[#0B7A43] hover:underline"
-                >
-                  <Phone className="w-4 h-4 text-[#0FA958]" />
-                  <span>{SCHOOL_INFO.phoneSecondary}</span>
-                </a>
               </div>
             </div>
 

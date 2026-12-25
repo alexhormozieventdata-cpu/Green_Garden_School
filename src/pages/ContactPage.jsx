@@ -79,13 +79,6 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5 text-[#0FA958]" />
                   <span>{SCHOOL_INFO.phonePrimary}</span>
                 </a>
-                <a
-                  href={SCHOOL_INFO.telSecondary}
-                  className="flex items-center gap-3 font-bold text-[#0B7A43] hover:underline"
-                >
-                  <Phone className="w-5 h-5 text-[#0FA958]" />
-                  <span>{SCHOOL_INFO.phoneSecondary}</span>
-                </a>
               </div>
               <p className="text-xs sm:text-sm text-[#5B6B62]">
                 {SCHOOL_INFO.timingsNote}

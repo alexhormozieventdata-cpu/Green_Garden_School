@@ -54,12 +54,7 @@ export default function LegalPage({ type = 'privacy' }) {
                 For questions regarding school information or enquiries, contact us at{' '}
                 <a href={SCHOOL_INFO.telPrimary} className="font-semibold text-[#0B7A43] underline">
                   {SCHOOL_INFO.phonePrimary}
-                </a>{' '}
-                or{' '}
-                <a href={SCHOOL_INFO.telSecondary} className="font-semibold text-[#0B7A43] underline">
-                  {SCHOOL_INFO.phoneSecondary}
-                </a>
-                .
+                </a>.
               </p>
             </div>
           </>
